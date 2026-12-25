@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <title>ARIX AI — Your Personal AI Assistant</title>
+  <meta name="description" content="Meet ARIX AI, a voice-enabled personal AI assistant for helpful answers in English and Hindi.">
+  <meta name="robots" content="index,follow">
+  <meta property="og:title" content="ARIX AI — Your Personal AI Assistant">
+  <meta property="og:description" content="Chat with ARIX AI using text or voice in English and Hindi.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="ARIX AI home">
+      <span class="brand-mark">A</span><span>ARIX<span class="brand-ai"> AI</span></span>
+    </a>
+    <div class="top-actions">
+      <span class="status"><i></i> SYSTEM ONLINE</span>
+      <button id="settingsBtn" class="icon-btn" title="Settings" aria-label="Settings">⚙</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <button id="newChatBtn" class="new-chat">＋ <span>New conversation</span></button>
+      <div class="side-label">YOUR ASSISTANT</div>
+      <div class="profile-card">
+        <div class="mini-orb"><span></span></div>
+        <div><strong>ARIX AI</strong><small>Personal assistant</small></div>
+        <span class="online-dot"></span>
+      </div>
+      <div class="side-note">“Intelligence at your command, Sir.”</div>
+      <div class="sidebar-bottom">
+        <div class="side-label">QUICK COMMANDS</div>
+        <button class="quick-command" data-command="Explain a difficult topic in simple words.">✧ Explain something</button>
+        <button class="quick-command" data-command="Give me a creative idea for a project.">✧ Creative ideas</button>
+        <button class="quick-command" data-command="Help me plan my day with a simple schedule.">✧ Plan my day</button>
+        <p class="privacy-note">Your chat history stays in this browser unless you clear it. Avoid sharing private information.</p>
+      </div>
+    </aside>
+
+    <section class="main-panel">
+      <div class="welcome" id="welcome">
+        <div class="hero-orb" id="heroOrb"><div class="orb-core"></div><div class="orb-ring ring-one"></div><div class="orb-ring ring-two"></div><div class="orb-ring ring-three"></div></div>
+        <div class="eyebrow">PERSONAL AI INTERFACE <span></span> READY</div>
+        <h1>At your service, <em>Sir.</em></h1>
+        <p class="welcome-copy">I'm ARIX, your personal AI assistant.<br>Ask me anything, or use your voice to begin.</p>
+        <div class="suggestions">
+          <button class="suggestion" data-command="What can you help me with?"><b>✧</b><span>What can you do?</span><small>Explore ARIX</small></button>
+          <button class="suggestion" data-command="Teach me an interesting science fact."><b>⌁</b><span>Teach me something</span><small>Learn a new fact</small></button>
+          <button class="suggestion" data-command="Help me brainstorm a website idea."><b>◇</b><span>Let's create</span><small>Build an idea</small></button>
+        </div>
+      </div>
+
+      <div id="chat" class="chat" aria-live="polite"></div>
+      <div id="listeningBanner" class="listening-banner" hidden><span class="pulse-dot"></span> Listening, Sir… <button id="cancelListen">Cancel</button></div>
+      <div class="composer-wrap">
+        <div class="composer">
+          <button id="micBtn" class="mic-btn" title="Speak to ARIX" aria-label="Start voice input">🎙</button>
+          <textarea id="prompt" rows="1" maxlength="4000" placeholder="Message ARIX… (or tap the microphone)" aria-label="Message ARIX"></textarea>
+          <button id="sendBtn" class="send-btn" title="Send message" aria-label="Send message">➤</button>
+        </div>
+        <div class="composer-tools">
+          <div class="tool-left"><span class="secure-icon">◇</span> ARIX can make mistakes. Verify important information.</div>
+          <div class="tool-right">
+            <select id="languageSelect" aria-label="Language">
+              <option value="auto">Auto language</option><option value="en">English</option><option value="hi">हिन्दी</option>
+            </select>
+            <button id="voiceToggle" class="text-tool" aria-pressed="true">◖ Voice on</button>
+          </div>
+        </div>
+      </div>
+      <footer>ARIX AI <span>•</span> An independent AI project</footer>
+    </section>
+  </main>
+
+  <dialog id="settingsDialog">
+    <form method="dialog" class="settings">
+      <div class="dialog-head"><div><div class="eyebrow">PREFERENCES</div><h2>ARIX settings</h2></div><button class="icon-btn" aria-label="Close">✕</button></div>
+      <label class="setting-row"><span><b>Speak responses</b><small>Read ARIX replies aloud</small></span><input id="settingVoice" type="checkbox" checked></label>
+      <label class="setting-row"><span><b>Voice speed</b><small>Speech playback speed</small></span><input id="voiceRate" type="range" min="0.8" max="1.2" step="0.05" value="0.95"></label>
+      <label class="setting-row"><span><b>AI backend URL</b><small>Cloudflare Worker endpoint</small></span><input id="apiUrl" type="url" placeholder="https://your-worker.workers.dev"></label>
+      <p class="settings-help">The backend URL is public by design. Never enter your Gemini API key here. Keep that key as a Cloudflare Worker secret.</p>
+      <button id="saveSettings" class="primary-btn" type="button">Save settings</button>
+      <button id="clearHistory" class="danger-btn" type="button">Clear this browser's chat history</button>
+    </form>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
